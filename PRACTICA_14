@@ -1,0 +1,294 @@
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 1
+
+#include <iostream>
+using namespace std;
+
+// Devuelve la suma de los dígitos de un entero positivo (recursivo).
+int sumaDigitos(int n) {
+    if (n < 10) {
+        return n;                          // caso base: un solo dígito
+    }
+    return (n % 10) + sumaDigitos(n / 10); // último dígito + suma del resto
+}
+
+int main() {
+    int n;
+    cout << "Ingrese un numero entero positivo: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "El numero debe ser positivo." << endl;
+        return 1;
+    }
+
+    cout << "La suma de los digitos de " << n << " es: " << sumaDigitos(n) << endl;
+    return 0;
+}
+
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 2
+
+#include <iostream>
+using namespace std;
+
+// Calcula a^n de forma recursiva, sin usar pow.
+// Acepta exponentes negativos: a^(-n) = 1 / a^n.
+double potencia(double a, int n) {
+    if (n == 0) {
+        return 1;                       // caso base: a^0 = 1
+    }
+    if (n < 0) {
+        return 1.0 / potencia(a, -n);   // exponente negativo
+    }
+    return a * potencia(a, n - 1);      // a^n = a * a^(n-1)
+}
+
+int main() {
+    double a;
+    int n;
+    cout << "Ingrese la base a: ";
+    cin >> a;
+    cout << "Ingrese el exponente n (entero): ";
+    cin >> n;
+
+    if (a == 0 && n < 0) {
+        cout << "Indefinido: 0 no se puede elevar a un exponente negativo." << endl;
+        return 1;
+    }
+
+    cout << a << "^" << n << " = " << potencia(a, n) << endl;
+    return 0;
+}
+
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 3
+
+#include <iostream>
+using namespace std;
+
+// Devuelve el enésimo número de Fibonacci (0, 1, 1, 2, 3, 5, ...).
+long long fibonacci(int n) {
+    if (n == 0) {
+        return 0;                                // F(0) = 0
+    }
+    if (n == 1) {
+        return 1;                                // F(1) = 1
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);  // F(n) = F(n-1) + F(n-2)
+}
+
+int main() {
+    int n;
+    cout << "Ingrese la posicion n (n >= 0): ";
+    cin >> n;
+
+    if (n < 0) {
+        cout << "n debe ser mayor o igual a 0." << endl;
+        return 1;
+    }
+
+    cout << "Fibonacci(" << n << ") = " << fibonacci(n) << endl;
+    return 0;
+}
+
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 4
+
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+// Máximo común divisor mediante el algoritmo de Euclides (recursivo).
+int mcd(int a, int b) {
+    if (b == 0) {
+        return a;               // caso base: mcd(a, 0) = a
+    }
+    return mcd(b, a % b);       // mcd(a, b) = mcd(b, a mod b)
+}
+
+int main() {
+    int a, b;
+    cout << "Ingrese el primer numero entero: ";
+    cin >> a;
+    cout << "Ingrese el segundo numero entero: ";
+    cin >> b;
+
+    if (a == 0 && b == 0) {
+        cout << "El MCD de 0 y 0 no esta definido." << endl;
+        return 1;
+    }
+
+    cout << "MCD(" << a << ", " << b << ") = " << mcd(abs(a), abs(b)) << endl;
+    return 0;
+}
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 5
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Suma recursiva de los elementos de v desde la posición i hasta el final.
+int sumaVector(const vector<int>& v, size_t i) {
+    if (i == v.size()) {
+        return 0;                          // caso base: no quedan elementos
+    }
+    return v[i] + sumaVector(v, i + 1);    // elemento actual + suma del resto
+}
+
+int main() {
+    int n;
+    cout << "Ingrese la cantidad de elementos: ";
+    cin >> n;
+
+    if (n < 0) {
+        cout << "La cantidad no puede ser negativa." << endl;
+        return 1;
+    }
+
+    vector<int> v(n);
+    for (int i = 0; i < n; i++) {
+        cout << "Elemento [" << i << "]: ";
+        cin >> v[i];
+    }
+
+    cout << "La suma de los elementos es: " << sumaVector(v, 0) << endl;
+    return 0;
+}
+
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 6
+
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Compara recursivamente a y b desde la posición i.
+bool sonIguales(const vector<int>& a, const vector<int>& b, size_t i) {
+    if (a.size() != b.size()) {
+        return false;                   // distinto tamaño: no son iguales
+    }
+    if (i == a.size()) {
+        return true;                    // caso base: se recorrió todo sin diferencias
+    }
+    if (a[i] != b[i]) {
+        return false;                   // se encontró una diferencia
+    }
+    return sonIguales(a, b, i + 1);     // seguir con la siguiente posición
+}
+
+// Lee un vector desde el teclado.
+vector<int> leerVector(const string& nombre) {
+    int n;
+    cout << "Cantidad de elementos del vector " << nombre << ": ";
+    cin >> n;
+    if (n < 0) {
+        n = 0;
+    }
+    vector<int> v(n);
+    for (int i = 0; i < n; i++) {
+        cout << nombre << "[" << i << "]: ";
+        cin >> v[i];
+    }
+    return v;
+}
+
+int main() {
+    vector<int> a = leerVector("A");
+    vector<int> b = leerVector("B");
+
+    if (sonIguales(a, b, 0)) {
+        cout << "Los vectores son iguales." << endl;
+    } else {
+        cout << "Los vectores son diferentes." << endl;
+    }
+    return 0;
+}
+
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 7
+
+#include <iostream>
+using namespace std;
+
+// Q(n) = 1^2 + 2^2 + 3^2 + ... + n^2  (recursivo)
+long long Q(int n) {
+    if (n <= 0) {
+        return 0;                       // caso base
+    }
+    return (long long)n * n + Q(n - 1); // n^2 + Q(n-1)
+}
+
+int main() {
+    int n;
+    cout << "Ingrese n (entero positivo): ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "n debe ser positivo." << endl;
+        return 1;
+    }
+
+    cout << "Q(" << n << ") = " << Q(n) << endl;
+    return 0;
+}
+
+
+// Materia: Programación I, Paralelo 4
+// Autor: Luis Daniel Puyal Arteaga
+// Fecha creación: 26-11-2026
+// Número de ejercicio: 8
+
+#include <iostream>
+using namespace std;
+
+// Imprime la secuencia de la conjetura de Ullman (Collatz) empezando en n.
+void ullman(long long n) {
+    cout << n << " ";
+    if (n == 1) {
+        cout << endl;                   // caso base: se llegó a 1
+        return;
+    }
+    if (n % 2 == 0) {
+        ullman(n / 2);                  // par: dividir entre 2
+    } else {
+        ullman(3 * n + 1);              // impar: multiplicar por 3 y sumar 1
+    }
+}
+
+int main() {
+    long long n;
+    cout << "Ingrese un entero n > 1: ";
+    cin >> n;
+
+    if (n <= 1) {
+        cout << "n debe ser mayor que 1." << endl;
+        return 1;
+    }
+
+    ullman(n);
+    return 0;
+}
+
